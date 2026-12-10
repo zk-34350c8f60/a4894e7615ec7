@@ -158,9 +158,17 @@
       taper(x, px, py, r.W, r.c || GOLD, r.core || GOLDL, (r.a || 1) * env * (ease ? 0.95 : 0.9) * (ease ? 1 : kEmb));
     }
 
-    var fxBudget = 1000 / Math.max(10, Math.min(120, +E.fps || 30));   // limite de quadros dos efeitos de fx.js (efeitos.fps): movimento calculado por tempo, então não muda o visual
+    var fxCap = Math.max(10, Math.min(120, +E.fps || 30)), fxBudget = 1000 / fxCap;   // limite de quadros dos efeitos de fx.js (efeitos.fps): movimento calculado por tempo, então não muda o visual
+    var gOn = E.fpsAuto !== false && fxCap > 30, gPrev = 0, gSum = 0, gN = 0, gT0 = performance.now();
+    function gov(now) {   // mede o ritmo real do navegador; se não chega perto de 60, volta ao limite leve de 30 (como era antes) em vez de engasgar
+      if (!gOn) return;
+      var g = now - gPrev; gPrev = now;
+      if (g <= 0 || g > 250 || document.hidden || now - gT0 < 4000) { gSum = 0; gN = 0; return; }
+      gSum += g; if (++gN >= 180) { if (gSum / gN > 24) { fxCap = 30; fxBudget = 1000 / 30; gOn = false; } gSum = 0; gN = 0; }
+    }
     function frame(now) {
       if (!running) return;
+      gov(now);
       if (document.hidden || now - last < fxBudget - 2) { if (document.hidden) last = now; requestAnimationFrame(frame); return; }
       var dt = Math.min(0.08, (now - last) / 1000) * vel; last = now;
       try {
