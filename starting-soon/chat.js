@@ -63,7 +63,8 @@
   /* ================= canvas de texto (supersampling) ================= */
   var SS = Math.round(num(C.suavizacao, 2, 1, 3)), reg = [];
   var ROOT = document.documentElement;
-  function ppr() { return parseFloat(getComputedStyle(ROOT).fontSize) || 1; }
+  var PPK = null, PPV = 1;   // cache do px por rem: só recalcula quando o font-size do <html> muda (ler o estilo inline não força layout)
+  function ppr() { var k = ROOT.style.fontSize; if (k && k === PPK) return PPV; PPV = parseFloat(getComputedStyle(ROOT).fontSize) || 1; PPK = k; return PPV; }
   function K() { return ppr() * Math.min(window.devicePixelRatio || 1, 2) * SS; }
   var mctx = document.createElement('canvas').getContext('2d');
   function setFont(x, font, ls) { x.font = font; try { x.letterSpacing = (ls || 0) + 'px'; } catch (e) {} }
@@ -196,7 +197,7 @@
     var sh = el('i', 'av-shine'); sh.style.setProperty('--sd', (Math.random() * 6).toFixed(2) + 's'); wrap.appendChild(sh);
     if (login) avatarFor(login).then(function (u) {
       if (!u) return; var im = new Image(); im.referrerPolicy = 'no-referrer'; im.decoding = 'async';
-      im.onload = function () { img = im; paint(it); }; im.onerror = function () {}; im.src = u;
+      var go = function () { img = im; paint(it); }; im.onload = function () { if (im.decode) im.decode().then(go, go); else go(); }; im.onerror = function () {}; im.src = u;
     });
     return wrap;
   }
@@ -204,7 +205,7 @@
   /* ---------- texto da mensagem (quebra de linha + emotes) ---------- */
   var emotes = {}, TLS = 0.5;   // espaçamento extra entre letras (px da arte)
   function emoteImg(id, owner) {
-    var e = emotes[id]; if (!e) { var im = new Image(); e = emotes[id] = { im: im, ok: false, fail: false, cbs: [] }; im.referrerPolicy = 'no-referrer'; im.onload = function () { e.ok = true; e.cbs.forEach(function (f) { f(); }); e.cbs = []; }; im.onerror = function () { e.fail = true; e.cbs = []; }; im.src = 'https://static-cdn.jtvnw.net/emoticons/v2/' + id + '/default/dark/2.0'; }
+    var e = emotes[id]; if (!e) { var im = new Image(); e = emotes[id] = { im: im, ok: false, fail: false, cbs: [] }; im.referrerPolicy = 'no-referrer'; im.decoding = 'async'; var go = function () { e.ok = true; e.cbs.forEach(function (f) { f(); }); e.cbs = []; }; im.onload = function () { if (im.decode) im.decode().then(go, go); else go(); }; im.onerror = function () { e.fail = true; e.cbs = []; }; im.src = 'https://static-cdn.jtvnw.net/emoticons/v2/' + id + '/default/dark/2.0'; }
     if (!e.ok && !e.fail) e.cbs.push(owner);
     return e;
   }
@@ -256,7 +257,9 @@
     var fs = num(C.tamanhoTexto, 25, 10, 60), font = '600 ' + fs + 'px HKBarlow, Barlow Condensed, sans-serif', lh = Math.round(fs * 1.22), pad = 8;
     var L = layout(parts(text, ranges), maxW, fs, Math.round(num(C.linhasMax, 3, 1, 8)), font), h = L.lines.length * lh;
     var wrap = el('div', 'cm-text'); wrap.style.height = h + 'rem'; wrap.style.width = maxW + 'rem';
-    var it = mk('tx-b', maxW + pad * 2, h + pad * 2, function (x, k) {
+    var it;   // (declarado antes: o callback do emote repinta este canvas)
+    L.lines.forEach(function (line) { line.forEach(function (t) { if (t.k === 'e') t.e.ref = emoteImg(t.e.id, function () { paint(it); }); }); });
+    it = mk('tx-b', maxW + pad * 2, h + pad * 2, function (x, k) {
       setFont(x, font, TLS); x.textBaseline = 'alphabetic'; x.fillStyle = C.cores.texto || '#eaf4ff'; x.lineJoin = 'round'; x.lineWidth = 3.2; x.strokeStyle = 'rgba(2,8,20,.5)';
       L.lines.forEach(function (line, li) {
         var px = pad, base = pad + li * lh + fs * 0.9;
@@ -269,7 +272,6 @@
       });
     });
     it.c.style.left = -pad + 'rem'; it.c.style.top = -pad + 'rem'; wrap.appendChild(it.c);
-    L.lines.forEach(function (line) { line.forEach(function (t) { if (t.k === 'e') t.e.ref = emoteImg(t.e.id, function () { paint(it); }); }); });
     return wrap;
   }
 
@@ -338,8 +340,8 @@
     body.style.marginLeft = (20 + ind) + 'rem';
     inner.appendChild(head); inner.appendChild(body); row.appendChild(inner);
     list.appendChild(row);
-    relayout();
-    void row.offsetWidth; row.classList.add('in');
+    relayout();   // já leu medidas (layout forçado): o estado inicial (fechado) da linha já tem estilo calculado e a transição começa
+    row.classList.add('in');
     var life = num(C.tempoVida, 0, 0, 3600);
     if (life > 0) setTimeout(function () { drop(row); relayout(); }, life * 1000);
   }
@@ -353,9 +355,9 @@
     var sx = sprite.getContext('2d'), g = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
     g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.35, 'rgba(235,246,255,.4)'); g.addColorStop(1, 'rgba(235,246,255,0)');
     sx.fillStyle = g; sx.fillRect(0, 0, 64, 64);
-    var P = [], last = performance.now(), rects = [], rt = 0, acc = {}, kk = 1, W = 0, H = 0;
+    var P = [], last = performance.now(), rects = [], rt = 0, acc = {}, kk = 1, W = 0, H = 0, dirty = false;
     function size() {
-      W = root.clientWidth / ppr(); H = root.clientHeight / ppr(); kk = ppr() * Math.min(window.devicePixelRatio || 1, 2) * 0.75;
+      W = root.clientWidth / ppr(); H = root.clientHeight / ppr(); kk = ppr() * Math.min(window.devicePixelRatio || 1, 2) * 0.5;
       fxc.width = Math.max(1, Math.round(W * kk)); fxc.height = Math.max(1, Math.round(H * kk)); fxc.style.width = W + 'rem'; fxc.style.height = H + 'rem';
     }
     size(); window.addEventListener('resize', function () { setTimeout(size, 200); });
@@ -371,6 +373,8 @@
           acc[r.id] = (acc[r.id] || 0) + dt * (r.h / 38) * f * Math.max(0.35, 1 - r.age * 0.12);
           while (acc[r.id] > 1) { acc[r.id] -= 1; P.push({ x: 18 + Math.random() * 3, y: r.top + 4 + Math.random() * (r.h - 8), vx: 9 + Math.random() * 13, vy: -(4 + Math.random() * 14), r0: 8 + Math.random() * 5, r1: 28 + Math.random() * 22, l: 3.2 + Math.random() * 2, a: 0, ph: Math.random() * 6.28, pk: .2 + Math.random() * .12 }); }
         });
+        if (!P.length) { if (dirty) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, fxc.width, fxc.height); dirty = false; } requestAnimationFrame(frame); return; }   // parado: não repinta o canvas
+        dirty = true;
         x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, fxc.width, fxc.height); x.setTransform(kk, 0, 0, kk, 0, 0);
         for (var j = P.length - 1; j >= 0; j--) {
           var p = P[j]; p.a += dt; var u = p.a / p.l; if (u >= 1) { P.splice(j, 1); continue; }
