@@ -283,6 +283,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .chat-empty>span{position:relative;display:block}
 #chat.has .chat-empty{display:none}
 
+/* --age não herda: mudar a idade de uma mensagem não recalcula o estilo dos filhos dela */
+@property --age{syntax:'<number>';inherits:false;initial-value:0}
 .cmsg{display:grid;grid-template-rows:0fr;flex:none;opacity:0;
   transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
 .cmsg.in{grid-template-rows:1fr;opacity:max(.4,calc(1 - var(--age,0) * .11))}
