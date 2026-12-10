@@ -182,7 +182,8 @@ window.ENC_CONFIG = {
     ativado: true,       // liga/desliga TODA a atmosfera de uma vez
     velocidade: 1,       // velocidade geral dos efeitos desta seção
     qualidade: 1,        // resolução dos efeitos em canvas (0.5 = mais leve, 1.25 = mais nítido)
-    fps: 45,             // limite de quadros por segundo da atmosfera (30 = bem leve, 60 = máximo)
+    fps: 60,             // limite de quadros por segundo da atmosfera (60 = fluido como o resto; 45 ou 30 = mais leve). Se o PC não aguentar 60, recua sozinho para 45 (fpsAuto)
+    fpsAuto: true,       // true = se o navegador entregar menos de ~42 quadros por segundo por 3 s, volta ao limite leve (45) em vez de engasgar; false = fica sempre no fps acima
 
     fumaca: {            // fumaça energética que atravessa a cena (azul, violeta e ouro)
       ativado: true, intensidade: 1, velocidade: 1,
@@ -228,7 +229,8 @@ window.ENC_CONFIG = {
   /* ---------- EFEITOS (1 = padrão, 0 = desliga, 1.5 = mais forte) ---------- */
   efeitos: {
     velocidade: 1,        // velocidade geral de TODAS as animações (0.5 = metade, 2 = dobro)
-    fps: 30,              // limite de quadros das fitas/lampejos/título (fx.js). 30 = leve e igual a olho nu; 60 = máximo (mais pesado no OBS)
+    fps: 60,              // limite de quadros das fitas/lampejos/título (fx.js). 60 = fluido (padrão); 30 = mais leve. Se o PC não aguentar 60, recua sozinho para 30 (fpsAuto)
+    fpsAuto: true,        // true = se o navegador entregar menos de ~42 quadros por segundo por 3 s, volta ao limite leve (30); false = fica sempre no fps acima
     movimentoFundo: 1,    // só vale com fundo.estatico = false: deslize/zoom lento do cenário (ganha sobra automática, nunca mostra borda)
     respiracao: 1,        // só vale com fundo.estatico = false: "respirar" da arte inteira (também controla a flutuação do texto)
     brilhoAzul: 1,        // pulso da energia azul/roxa do cenário (lâminas azuis)
