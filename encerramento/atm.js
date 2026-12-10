@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var D = {
-    ativado: true, velocidade: 1, qualidade: 1, fps: 45,
+    ativado: true, velocidade: 1, qualidade: 1, fps: 60, fpsAuto: true,
     fumaca:  { ativado: true, intensidade: 1, velocidade: 1, cores: { azul: '', ouro: '', violeta: '' } },
     feixes:  { ativado: true, intensidade: 1, velocidade: 1, corOuro: '', corAzul: '' },
     pulso:   { ativado: true, intensidade: 1, intervalo: 5, cor: '' },
@@ -276,9 +276,15 @@
     }
 
     /* ---------- laço ---------- */
-    var last = performance.now(), acc = 0, tsec = 0, budget = 1000 / num(A.fps, 45, 10, 120);
+    var last = performance.now(), acc = 0, tsec = 0, aCap = num(A.fps, 60, 10, 120), budget = 1000 / aCap;
+    var gOn = A.fpsAuto !== false && aCap > 45, gPrev = 0, gSum = 0, gN = 0, gT0 = performance.now();
     function frame(now) {
       requestAnimationFrame(frame);
+      if (gOn) {   // mede o ritmo real do navegador; se não chega perto de 60, volta ao limite leve de 45 (como era antes) em vez de engasgar
+        var g = now - gPrev; gPrev = now;
+        if (g <= 0 || g > 250 || document.hidden || now - gT0 < 4000) { gSum = 0; gN = 0; }
+        else { gSum += g; if (++gN >= 180) { if (gSum / gN > 24) { aCap = 45; budget = 1000 / 45; gOn = false; } gSum = 0; gN = 0; } }
+      }
       var el = now - last; if (document.hidden) { last = now; return; } if (el < budget - 2) return; last = now;
       var dt = Math.min(0.1, el / 1000); tsec += dt;
       xB.setTransform(1, 0, 0, 1, 0, 0); xB.clearRect(0, 0, cvB.width, cvB.height); xB.setTransform(K, 0, 0, K, 0, 0); xB.globalCompositeOperation = 'lighter';
