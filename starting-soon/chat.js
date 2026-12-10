@@ -357,7 +357,7 @@
     sx.fillStyle = g; sx.fillRect(0, 0, 64, 64);
     var P = [], last = performance.now(), rects = [], rt = 0, acc = {}, kk = 1, W = 0, H = 0, dirty = false;
     function size() {
-      W = root.clientWidth / ppr(); H = root.clientHeight / ppr(); kk = ppr() * Math.min(window.devicePixelRatio || 1, 2) * 0.5;
+      W = root.clientWidth / ppr(); H = root.clientHeight / ppr(); kk = ppr() * Math.min(window.devicePixelRatio || 1, 2) * 0.75;
       fxc.width = Math.max(1, Math.round(W * kk)); fxc.height = Math.max(1, Math.round(H * kk)); fxc.style.width = W + 'rem'; fxc.style.height = H + 'rem';
     }
     size(); window.addEventListener('resize', function () { setTimeout(size, 200); });
