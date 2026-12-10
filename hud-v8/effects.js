@@ -19,6 +19,9 @@
     size:.45+Math.random()*1.25, phase:Math.random()*Math.PI*2
   }));
   let frame=0, last=0, enabled=false;
+  // Efeito a 60 quadros (antes 33 ms = 30); o movimento é calculado pelo relógio, então o desenho é o mesmo, só mais suave.
+  // Se o navegador entregar menos de ~42 quadros por segundo por 3 s, volta sozinho ao limite antigo de 30 em vez de engasgar.
+  let cap=16.7, gOn=true, gPrev=0, gSum=0, gN=0, gT0=performance.now();
   // Os filamentos seguem a silhueta dos quatro braços do X, em resolução 4×.
   const contour=[[-15,-11],[-7,-12],[0,-4],[7,-12],[15,-11],[6,0],
                  [15,11],[7,12],[0,4],[-7,12],[-15,11],[-6,0]];
@@ -98,7 +101,8 @@
   }
   function draw(now){
     frame=requestAnimationFrame(draw);
-    if(now-last<33)return;
+    if(gOn){const g=now-gPrev;gPrev=now;if(g<=0||g>250||document.hidden||now-gT0<4000){gSum=0;gN=0;}else{gSum+=g;if(++gN>=180){if(gSum/gN>24){cap=35;gOn=false;}gSum=0;gN=0;}}}
+    if(now-last<cap-2)return;
     last=now;
     const t=now/1000;
     ctx.clearRect(0,0,1920,1080);
