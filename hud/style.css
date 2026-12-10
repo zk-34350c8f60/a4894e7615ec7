@@ -1,0 +1,25 @@
+/* HUD in-game — estilos fixos. O tamanho/posição reais são calculados pelo hud.js (px inteiros).
+   Linha, brilhos, divisor e tracinhos são desenhados em canvas (sem clip-path, sem caixas). */
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent !important; }
+body { position: relative; }
+
+/* só para pré-visualizar fora do OBS: index.html?fundo=1 (nunca aparece no OBS normal) */
+body.teste { background: radial-gradient(120% 90% at 30% 20%, #1d2a22 0%, #0d1511 55%, #070b09 100%) !important; }
+body.teste::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 160px), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 160px); pointer-events: none; }
+
+#hud { position: fixed; overflow: visible; pointer-events: none; }
+#hud * { box-sizing: border-box; pointer-events: none; }
+#hud canvas { position: absolute; display: block; max-width: none; }
+
+#hud .sl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
+#hud .sl.on { visibility: visible; }
+#hud .pt { position: absolute; }
+
+/* reflexo: cópia branca do texto/ícone revelada por uma máscara de degradê que desliza (borda suave, sem recorte) */
+#hud .pt .hi {
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%); mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
+  -webkit-mask-size: 320% 100%; mask-size: 320% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 92% 0; mask-position: 92% 0;
+}

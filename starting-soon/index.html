@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>HYAKKIZIN1 · Starting Soon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="art">
+
+    <!-- FUNDO (camada independente) -->
+    <div class="l l-plate"><img data-img="fundo" alt="" draggable="false"></div>
+    <div class="l l-rays">
+      <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff" stop-opacity=".62"/><stop offset=".55" stop-color="#6bb8ff" stop-opacity=".16"/><stop offset="1" stop-color="#3fa9ff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g class="beams">
+          <polygon class="bm b1" points="900,-40 1020,-40 1250,1000 640,1000" fill="url(#gr1)"/>
+          <polygon class="bm b2" points="930,-40 990,-40 1450,1000 1060,1000" fill="url(#gr1)"/>
+          <polygon class="bm b3" points="930,-40 990,-40 860,1000 470,1000" fill="url(#gr1)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="l l-fog fog-a"><i data-img="nevoaA"></i></div>
+    <canvas id="cv-glow" class="l"></canvas>
+
+    <!-- PERSONAGEM (corpo + braço + brilhos, camadas independentes) -->
+    <div class="l l-zed">
+      <div class="zed-breath">
+        <img class="z-sombra" data-img="sombra" alt="" draggable="false">
+        <img class="z-corpo" data-img="corpo" alt="" draggable="false">
+        <img class="z-braco" data-img="braco" alt="" draggable="false">
+        <img class="z-nevoab" data-img="nevoaBorda" alt="" draggable="false">
+        <img class="z-brilho" data-img="brilho" alt="" draggable="false">
+        <img class="z-bloom" data-img="bloom" alt="" draggable="false">
+      </div>
+    </div>
+
+    <div class="l l-fog fog-b"><i data-img="nevoaB"></i></div>
+    <div class="l l-shade"></div>
+    <div class="l l-vig"></div>
+
+    <!-- TEXTO (desenhado em canvas 2x: bordas lisas, sem serrilhado) -->
+    <div id="titulo">
+      <div class="t-halo"></div>
+      <div class="t-flare"><i class="fl-h"></i><i class="fl-b"></i></div>
+      <div class="t-word"></div>
+      <div class="t-sub"><i class="ln l"></i><div class="t-sub-text"></div><i class="ln r"></i></div>
+    </div>
+
+    <canvas id="cv-front" class="l"></canvas>
+
+    <!-- CRONÓMETRO -->
+    <div id="contagem">
+      <div class="cd-rot"><i class="cd-ln l"></i><span class="cd-rotulo"></span><i class="cd-ln r"></i></div>
+      <div class="cd-digits"></div>
+      <div class="cd-bar"><i></i></div>
+    </div>
+
+    <!-- REDES -->
+    <div id="redes"></div>
+
+    <!-- MARCA D'ÁGUA -->
+    <div id="marca"><i class="m-l"></i><span class="m-t"></span><i class="m-r"></i></div>
+
+    <div class="l l-flash"></div>
+    <div class="l l-fade"></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="ajustes.js"></script>
+<script src="som-transicao.js"></script>
+<script src="fx.js"></script>
+<script src="chat.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>

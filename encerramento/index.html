@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>HYAKKIZIN1 · Encerramento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="art">
+
+    <!-- ARTE: cenário (sem o Zed) + Zed recortado em camada própria. Tudo preso à mesma base:
+         o cenário tem sobra (overscan) calculada pelo JS, então nunca mostra borda, esticão ou corte. -->
+    <div class="l l-drift">
+      <div class="l l-breath">
+        <img class="plate" data-img="fundo" alt="" draggable="false">
+        <div class="l l-aura"></div>
+        <div class="l l-amb"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+        <div class="l l-gold" data-img="laminaOuro"></div>
+        <div class="l l-gold-sweep" data-img="laminaOuro"></div>
+        <div class="l l-blue" data-img="energiaAzul"></div>
+        <div class="l l-blue-sweep" data-img="energiaAzul"></div>
+        <div class="l l-shafts">
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="shA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbcff" stop-opacity=".62"/><stop offset=".5" stop-color="#7f78ff" stop-opacity=".16"/><stop offset="1" stop-color="#6f7bff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="shB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset=".5" stop-color="#ffb43a" stop-opacity=".12"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g class="beams">
+              <polygon class="bm b1" points="930,-60 1000,-60 1330,980 640,980" fill="url(#shA)"/>
+              <polygon class="bm b2" points="950,-60 990,-60 1560,980 1180,980" fill="url(#shB)"/>
+              <polygon class="bm b3" points="930,-60 970,-60 760,980 340,980" fill="url(#shB)"/>
+            </g>
+          </svg>
+        </div>
+        <canvas id="cv-back" class="l"></canvas>
+
+        <!-- ZED recortado: cada camada leva a mesma animação (respiração + paralaxe), então ficam sempre alinhadas -->
+        <div class="zl z-sombra" data-img="zedSombra"></div>
+        <img class="zl z-corpo" data-img="zed" alt="" draggable="false">
+        <div class="zl z-nevoa" data-img="zedNevoa"></div>
+        <div class="zl z-ouro" data-img="zedOuro"></div>
+        <div class="zl z-ouro-sweep" data-img="zedOuro"></div>
+        <div class="zl z-azul" data-img="zedAzul"></div>
+        <canvas id="cv-flare" class="zl z-flare"></canvas>
+      </div>
+    </div>
+    <div class="l l-varre"><i></i></div>
+    <div class="l l-fog fog-v"><i data-img="nevoaVioleta"></i></div>
+    <div class="l l-fog fog-a"><i data-img="nevoaAmbar"></i></div>
+    <div class="l l-shade"></div>
+    <div class="l l-vig"></div>
+
+    <!-- TEXTO (desenhado em canvas 2x: bordas lisas, sem serrilhado) -->
+    <div id="titulo">
+      <div class="t-halo"></div>
+      <div class="t-flare"><i class="fl-h"></i></div>
+      <div id="kicker"><i class="ln a"></i><div class="k-text"></div><i class="ln b"></i></div>
+      <div class="t-word"></div>
+      <div id="sub"><i class="ln a"></i><div class="s-text"></div><i class="ln b"></i></div>
+      <div id="proxima"></div>
+    </div>
+    <canvas id="cv-title" class="l"></canvas>
+
+    <!-- REDES -->
+    <div id="redes"></div>
+
+    <!-- MARCA D'ÁGUA -->
+    <div id="marca"><i class="m-a"></i><span class="m-t"></span><i class="m-b"></i></div>
+
+    <div class="l l-flash"></div>
+    <div class="l l-fade"></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="ajustes.js"></script>
+<script src="som-transicao.js"></script>
+<script src="fx.js"></script>
+<script src="chat.js"></script>
+<script src="atm.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>

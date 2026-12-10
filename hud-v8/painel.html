@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel · HYAKKIZIN1 · Cliente e chat</title><link rel="stylesheet" href="./panel.css"><script defer src="./config.js"></script><script defer src="./ajustes.js"></script><script defer src="./sync.js"></script><script defer src="./panel.js"></script></head>
+<body><main><header><svg aria-hidden="true"><use href="./assets/icons.svg#mark"/></svg><div><p>PAINEL DA CENA</p><h1>HYAKKIZIN1 · Cliente e chat</h1></div></header>
+<nav><a href="./" target="_blank" rel="noopener">Abrir cena ↗</a><a href="./?preview=1" target="_blank" rel="noopener">Prévia com chat de exemplo ↗</a></nav>
+<p id="feedback" role="status">A ligar ao StreamElements…</p>
+<fieldset id="controls" disabled><section class="score"><h2>Vitórias / Derrotas</h2><p id="total" class="tally"></p>
+<div class="actions big"><button type="button" id="win">+ Vitória</button><button type="button" id="loss">+ Derrota</button></div>
+<div class="actions"><button type="button" id="remove">Desfazer última</button><button type="button" id="reset">Nova sessão</button></div>
+<details><summary>Ajustar o placar à mão</summary><div class="pair"><label>Vitórias<input id="set-wins" type="number" min="0" max="99" inputmode="numeric"></label><label>Derrotas<input id="set-losses" type="number" min="0" max="99" inputmode="numeric"></label></div><button type="button" id="apply-score">Aplicar placar</button><small>Substitui o placar de vitórias e derrotas pelos números acima.</small></details></section>
+<section><h2>Matchup da vez</h2><div class="pair"><label>Campeão<input id="champion" maxlength="24" autocomplete="off"></label><label>Adversário<input id="opponent" maxlength="24" autocomplete="off"></label></div></section>
+<section><h2>Ajustes da HUD</h2><label for="artLight">Luminosidade da arte <output id="artLight-value"></output></label><input type="range" id="artLight" min="60" max="125">
+<label for="chatSize">Tamanho das mensagens <output id="chatSize-value"></output></label><input type="range" id="chatSize" min="22" max="38">
+<div class="toggles"><label><input type="checkbox" id="motion">Animar luz e sombras</label><label><input type="checkbox" id="showMatches">Mostrar vitórias / derrotas</label><label><input type="checkbox" id="showMatchup">Mostrar matchup</label><label><input type="checkbox" id="showSocials">Mostrar redes sociais</label></div></section></fieldset>
+<div class="source"><strong>Captura do cliente abaixo da HUD</strong><span>Posição X 40 e Y 144 · tamanho 1408 × 792 · alinhamento superior esquerdo</span><span>URL da fonte de navegador · 1920 × 1080</span><code id="source-url"></code><button type="button" id="copy">Copiar URL</button></div>
+</main></body></html>

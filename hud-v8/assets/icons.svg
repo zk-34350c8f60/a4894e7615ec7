@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 64 64"><path fill="currentColor" d="M8 51 21 12h10l-5 16h13l6-16h11L42 52H32l5-16H23l-5 15z"/><path fill="#91cbff" d="m3 57 21-7-3 7zM43 6l18-4-11 8z"/></symbol>
+<symbol id="twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M3 1 1 5v15h6v4l5-4h5l6-6V1H3zm18 12-4 4h-5l-4 3v-3H4V3h17v10zM17 6h-2v6h2zm-5 0h-2v6h2z"/></symbol>
+<symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 7.2a3.1 3.1 0 0 0-2.2-2.3C19.4 4.4 12 4.4 12 4.4s-7.4 0-9.3.5A3.1 3.1 0 0 0 .5 7.2a33 33 0 0 0 0 9.6 3.1 3.1 0 0 0 2.2 2.3c1.9.5 9.3.5 9.3.5s7.4 0 9.3-.5a3.1 3.1 0 0 0 2.2-2.3 33 33 0 0 0 0-9.6zM9.5 15.4V8.6l6.3 3.4z"/></symbol>
+<symbol id="tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M15.8 1c.4 3.1 2 4.9 5 5.3v3.6a9.3 9.3 0 0 1-5-1.6v7.2a7.1 7.1 0 1 1-7.1-7.1c.5 0 .9 0 1.3.1v3.8a3.5 3.5 0 1 0 2.2 3.2V1z"/></symbol>
+<symbol id="pix" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 13 13 3q3-3 6 0l10 10-6 1-5-5q-2-2-4 0l-5 5zM3 19l6-1 5 5q2 2 4 0l5-5 6 1-10 10q-3 3-6 0z"/></g></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 4h18v12h-9l-6 4v-4H3zM7 9h10M7 12h6"/></symbol>
+</svg>
